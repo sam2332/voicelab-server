@@ -13,7 +13,7 @@ BASE_URL = "http://localhost:8765"
 
 # ── Helper ────────────────────────────────────────────────────────
 
-def _post_json(endpoint: str, data: dict) -> dict:
+def _post_json(endpoint: str, data: dict, timeout: int = 30) -> dict:
     """POST JSON to the API and return the response."""
     url = f"{BASE_URL}{endpoint}"
     body = json.dumps(data).encode("utf-8")
@@ -24,7 +24,7 @@ def _post_json(endpoint: str, data: dict) -> dict:
         method="POST",
     )
     try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
             return json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as e:
         error_body = e.read().decode("utf-8")
@@ -119,7 +119,18 @@ def speak(
         body["rate"] = rate
     if volume is not None:
         body["volume"] = volume
-    return _post_json(endpoint, body)
+    
+    # Calculate timeout based on text length (sync needs longer timeout)
+    if sync:
+        # Estimate: ~12 chars/sec at normal rate, slower if rate is negative
+        rate_multiplier = 1.0 + (rate if rate is not None else 0)
+        chars_per_second = 12 * max(rate_multiplier, 0.3)
+        estimated_seconds = len(text) / max(chars_per_second, 1)
+        timeout = max(30, int(estimated_seconds * 1.5 + 15))
+    else:
+        timeout = 10  # Async returns immediately
+    
+    return _post_json(endpoint, body, timeout=timeout)
 
 
 def synthesize(
@@ -161,6 +172,13 @@ def synthesize(
     if volume is not None:
         body_dict["volume"] = volume
     body = json.dumps(body_dict).encode("utf-8")
+    
+    # Calculate timeout based on text length
+    rate_multiplier = 1.0 + (rate if rate is not None else 0)
+    chars_per_second = 12 * max(rate_multiplier, 0.3)
+    estimated_seconds = len(text) / max(chars_per_second, 1)
+    timeout = max(30, int(estimated_seconds * 1.5 + 15))
+    
     req = urllib.request.Request(
         url,
         data=body,
@@ -168,7 +186,7 @@ def synthesize(
         method="POST",
     )
     try:
-        with urllib.request.urlopen(req, timeout=60) as resp:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
             with open(output_path, "wb") as f:
                 f.write(resp.read())
         return output_path

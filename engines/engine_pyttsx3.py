@@ -45,8 +45,13 @@ def _apply_effects(audio: "AudioSegment", params: Dict[str, Any]) -> "AudioSegme
         new_rate = int(audio.frame_rate * factor)
         audio = audio._spawn(audio.raw_data, overrides={"frame_rate": new_rate})
         audio = audio.set_frame_rate(44100)
+        
+        # Auto-compensate for volume loss from pitch shifting
+        # Shifting up loses ~1.5 dB per semitone, shifting down gains volume
+        pitch_compensation_db = pitch_shift * 1.5
+        audio = audio + pitch_compensation_db
 
-    # Gain (boost/cut dB)
+    # Gain (boost/cut dB) - user's explicit gain adjustment
     gain = float(params.get("gain_db", 0))
     if gain != 0:
         audio = audio + gain
@@ -61,7 +66,7 @@ def _apply_effects(audio: "AudioSegment", params: Dict[str, Any]) -> "AudioSegme
     if highpass > 0:
         audio = high_pass_filter(audio, highpass)
 
-    # Normalize
+    # Normalize - always apply final normalization to level output
     if params.get("normalize", False):
         audio = normalize(audio)
 

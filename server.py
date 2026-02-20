@@ -218,7 +218,17 @@ class VoiceLabHandler(BaseHTTPRequestHandler):
         # POST /speak/sync - Play on server and wait (with timeout)
         if path == "/speak/sync":
             try:
-                # Run in thread with timeout to prevent hanging
+                # Calculate timeout based on text length and rate
+                # Slower rate = longer timeout, more text = longer timeout
+                effective_rate = param_overrides.get("rate", bm.params.get("rate", 160))
+                # Estimate: rate 160 ≈ 150 wpm ≈ 750 chars/min
+                # chars_per_second = (rate / 160) * 12.5
+                chars_per_second = (effective_rate / 160) * 12.5
+                estimated_seconds = len(text) / max(chars_per_second, 1)
+                # Add buffer: 15 sec base + 50% padding
+                timeout_seconds = max(30, estimated_seconds * 1.5 + 15)
+                
+                # Run in thread with dynamic timeout
                 result = {"done": False, "error": None}
                 overrides = param_overrides  # Capture for closure
                 def _do():
@@ -230,7 +240,7 @@ class VoiceLabHandler(BaseHTTPRequestHandler):
                 
                 t = threading.Thread(target=_do, daemon=True)
                 t.start()
-                t.join(timeout=120)  # 2 minute timeout
+                t.join(timeout=timeout_seconds)
                 
                 if t.is_alive():
                     self._send_json({"status": "timeout", "voice": voice_name, "text": text})
