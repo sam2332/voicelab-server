@@ -1,0 +1,223 @@
+[
+  {
+    "label": "Narrator (Calm)",
+    "engine_name": "pyttsx3 (SAPI5)",
+    "voice_id": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Speech\\Voices\\Tokens\\TTS_MS_EN-US_DAVID_11.0",
+    "voice_name": "Microsoft David Desktop - English (United States)",
+    "params": {
+      "rate": 175,
+      "volume": 0.9,
+      "speed": 1.0,
+      "pitch_shift": -1,
+      "gain_db": 0.0,
+      "lowpass_hz": 0,
+      "highpass_hz": 0,
+      "reverb": 0.15,
+      "normalize": true
+    }
+  },
+  {
+    "label": "Old Wizard",
+    "engine_name": "pyttsx3 (SAPI5)",
+    "voice_id": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Speech\\Voices\\Tokens\\TTS_MS_EN-US_DAVID_11.0",
+    "voice_name": "Microsoft David Desktop - English (United States)",
+    "params": {
+      "rate": 230,
+      "volume": 1.0,
+      "speed": 1.2646900269541779,
+      "pitch_shift": -10,
+      "gain_db": 2.0,
+      "lowpass_hz": 3500,
+      "highpass_hz": 100,
+      "reverb": 0.4,
+      "normalize": false
+    }
+  },
+  {
+    "label": "Friendly Assistant",
+    "engine_name": "pyttsx3 (SAPI5)",
+    "voice_id": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Speech\\Voices\\Tokens\\TTS_MS_EN-US_ZIRA_11.0",
+    "voice_name": "Microsoft Zira Desktop - English (United States)",
+    "params": {
+      "rate": 160,
+      "volume": 0.85,
+      "speed": 1.0,
+      "pitch_shift": 1,
+      "gain_db": 0,
+      "lowpass_hz": 0,
+      "highpass_hz": 0,
+      "reverb": 0.1,
+      "normalize": true
+    }
+  },
+  {
+    "label": "Robot",
+    "engine_name": "pyttsx3 (SAPI5)",
+    "voice_id": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Speech\\Voices\\Tokens\\TTS_MS_EN-US_DAVID_11.0",
+    "voice_name": "Microsoft David Desktop - English (United States)",
+    "params": {
+      "rate": 140,
+      "volume": 0.9,
+      "speed": 1.0986522911051213,
+      "pitch_shift": -7,
+      "gain_db": 3.0,
+      "lowpass_hz": 2800,
+      "highpass_hz": 300,
+      "reverb": 0.0,
+      "normalize": true
+    }
+  },
+  {
+    "label": "Spooky Ghost",
+    "engine_name": "pyttsx3 (SAPI5)",
+    "voice_id": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Speech\\Voices\\Tokens\\TTS_MS_EN-US_ZIRA_11.0",
+    "voice_name": "Microsoft Zira Desktop - English (United States)",
+    "params": {
+      "rate": 132,
+      "volume": 1.0,
+      "speed": 1.0660377358490567,
+      "pitch_shift": -4,
+      "gain_db": -2.0,
+      "lowpass_hz": 3450,
+      "highpass_hz": 377,
+      "reverb": 1.0,
+      "normalize": false
+    }
+  },
+  {
+    "label": "Excited Child",
+    "engine_name": "pyttsx3 (SAPI5)",
+    "voice_id": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Speech\\Voices\\Tokens\\TTS_MS_EN-US_ZIRA_11.0",
+    "voice_name": "Microsoft Zira Desktop - English (United States)",
+    "params": {
+      "rate": 129,
+      "volume": 0.9,
+      "speed": 1.036388140161725,
+      "pitch_shift": 5,
+      "gain_db": 0.0,
+      "lowpass_hz": 0,
+      "highpass_hz": 0,
+      "reverb": 0.0,
+      "normalize": true
+    }
+  },
+  {
+    "label": "Phone Call",
+    "engine_name": "pyttsx3 (SAPI5)",
+    "voice_id": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Speech\\Voices\\Tokens\\TTS_MS_EN-US_DAVID_11.0",
+    "voice_name": "Microsoft David Desktop - English (United States)",
+    "params": {
+      "rate": 165,
+      "volume": 0.8,
+      "speed": 1.0,
+      "pitch_shift": 0,
+      "gain_db": 0,
+      "lowpass_hz": 3400,
+      "highpass_hz": 300,
+      "reverb": 0.0,
+      "normalize": true
+    }
+  },
+  {
+    "label": "Meditation Guide",
+    "engine_name": "pyttsx3 (SAPI5)",
+    "voice_id": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Speech\\Voices\\Tokens\\TTS_MS_EN-US_ZIRA_11.0",
+    "voice_name": "Microsoft Zira Desktop - English (United States)",
+    "params": {
+      "rate": 125,
+      "volume": 0.7,
+      "speed": 0.9,
+      "pitch_shift": -1,
+      "gain_db": -3,
+      "lowpass_hz": 5000,
+      "highpass_hz": 0,
+      "reverb": 0.35,
+      "normalize": false
+    }
+  },
+  {
+    "label": "British Narrator",
+    "engine_name": "gTTS (Google)",
+    "voice_id": "en",
+    "voice_name": "English",
+    "params": {
+      "slow": false,
+      "tld": "co.uk",
+      "speed": 1.0,
+      "pitch_shift": 0,
+      "gain_db": 0,
+      "lowpass_hz": 0,
+      "highpass_hz": 0,
+      "reverb": 0.15,
+      "normalize": true
+    }
+  },
+  {
+    "label": "Australian Mate",
+    "engine_name": "gTTS (Google)",
+    "voice_id": "en",
+    "voice_name": "English",
+    "params": {
+      "slow": false,
+      "tld": "com.au",
+      "speed": 1.05,
+      "pitch_shift": 0,
+      "gain_db": 0,
+      "lowpass_hz": 0,
+      "highpass_hz": 0,
+      "reverb": 0.0,
+      "normalize": true
+    }
+  },
+  {
+    "label": "Indian Tech Support",
+    "engine_name": "gTTS (Google)",
+    "voice_id": "en",
+    "voice_name": "English",
+    "params": {
+      "slow": false,
+      "tld": "co.in",
+      "speed": 1.0,
+      "pitch_shift": 0,
+      "gain_db": 0,
+      "lowpass_hz": 3400,
+      "highpass_hz": 300,
+      "reverb": 0.0,
+      "normalize": true
+    }
+  },
+  {
+    "label": "Old Woman",
+    "engine_name": "pyttsx3 (SAPI5)",
+    "voice_id": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Speech\\Voices\\Tokens\\TTS_MS_EN-US_ZIRA_11.0",
+    "voice_name": "Microsoft Zira Desktop - English (United States)",
+    "params": {
+      "rate": 132,
+      "volume": 0.6549865229110512,
+      "speed": 0.977088948787062,
+      "pitch_shift": -1,
+      "gain_db": 0.0,
+      "lowpass_hz": 3385,
+      "highpass_hz": 269,
+      "reverb": 0.2,
+      "normalize": false
+    }
+  },
+  {
+    "label": "young girl 2",
+    "engine_name": "pyttsx3 (SAPI5)",
+    "voice_id": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Speech\\Voices\\Tokens\\TTS_MS_EN-US_ZIRA_11.0",
+    "voice_name": "Microsoft Zira Desktop - English (United States)",
+    "params": {
+      "rate": 129,
+      "volume": 0.477088948787062,
+      "speed": 1.015633423180593,
+      "pitch_shift": 2,
+      "gain_db": 1.0,
+      "lowpass_hz": 0,
+      "highpass_hz": 0,
+      "reverb": 0.0,
+      "normalize": true
+    }
+  }
+]
