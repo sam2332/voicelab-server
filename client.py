@@ -122,11 +122,12 @@ def speak(
     
     # Calculate timeout based on text length (sync needs longer timeout)
     if sync:
-        # Estimate: ~12 chars/sec at normal rate, slower if rate is negative
-        rate_multiplier = 1.0 + (rate if rate is not None else 0)
-        chars_per_second = 12 * max(rate_multiplier, 0.3)
+        # Estimate: ~6 chars/sec base, adjusted for rate and pitch
+        rate_mult = 1.0 + (rate if rate is not None else 0)
+        pitch_mult = 1.0 + abs(pitch if pitch is not None else 0)  # pitch changes add processing time
+        chars_per_second = 6 * max(rate_mult, 0.3) / pitch_mult
         estimated_seconds = len(text) / max(chars_per_second, 1)
-        timeout = max(30, int(estimated_seconds * 1.5 + 15))
+        timeout = max(60, int(estimated_seconds * 2.5 + 30))
     else:
         timeout = 10  # Async returns immediately
     
@@ -174,10 +175,11 @@ def synthesize(
     body = json.dumps(body_dict).encode("utf-8")
     
     # Calculate timeout based on text length
-    rate_multiplier = 1.0 + (rate if rate is not None else 0)
-    chars_per_second = 12 * max(rate_multiplier, 0.3)
+    rate_mult = 1.0 + (rate if rate is not None else 0)
+    pitch_mult = 1.0 + abs(pitch if pitch is not None else 0)  # pitch changes add processing time
+    chars_per_second = 6 * max(rate_mult, 0.3) / pitch_mult
     estimated_seconds = len(text) / max(chars_per_second, 1)
-    timeout = max(30, int(estimated_seconds * 1.5 + 15))
+    timeout = max(60, int(estimated_seconds * 2.5 + 30))
     
     req = urllib.request.Request(
         url,
@@ -216,10 +218,13 @@ if __name__ == "__main__":
         print("Start with: python server.py")
         exit(1)
 
-    print("\nAvailable voices:")
-    for v in list_voices():
+    voices = list_voices()
+    print(f"\nAvailable voices ({len(voices)}):")
+    for v in voices:
         print(f"  - {v}")
 
-    print("\nTesting speak...")
-    result = speak("Narrator (Calm)", "Hello from the client!", sync=True)
-    print(f"Result: {result}")
+    print("\nTesting all voices...")
+    for v in voices:
+        print(f"  Testing: {v}...", end=" ", flush=True)
+        result = speak(v, f"Hello, I am {v}.", sync=True)
+        print("OK" if result.get("status") == "done" else result.get("status", "?"))
